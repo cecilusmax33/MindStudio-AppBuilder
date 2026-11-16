@@ -1,3 +1,5 @@
+<p align="center"><img src="https://raw.githubusercontent.com/cecilusmax33/cecilusmax33/main/assets/logos/mindstudio-appbuilder-logo.png" alt="MindStudio-AppBuilder logo" width="220"></p>
+
 # MindStudio · AI App Builder
 
 Build AI apps by prompt. A short-form, client-side app-builder experience from Pixelumit: describe an app in plain words and watch a spec, sections, and a phone-style preview come together — no backend required.
