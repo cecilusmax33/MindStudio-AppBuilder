@@ -49,6 +49,44 @@ src/
   types.ts          # shared types and accents
 ```
 
+## Visual overview
+
+### Project layout
+
+```mermaid
+flowchart TD
+    U["User - browser"] --> UI["Vite and React UI"]
+    UI --> PROMPT["Prompt input - describe an app"]
+    PROMPT --> GEN["Client-side generation engine"]
+    GEN --> PREVIEW["Generated app preview"]
+    GEN --> STATE["Browser-local state - no backend"]
+    POSTER["public/images/poster.jpg - background texture"] -.-> UI
+```
+
+### Mindmap
+
+```mermaid
+mindmap
+  root((MindStudio App Builder))
+    Core idea
+      Prompt to app
+      Fully client-side
+      No backend, no env vars
+    Experience
+      Prompt input
+      Generated preview
+      Poster background texture
+    Stack
+      Vite and React
+      TypeScript
+      Tailwind
+```
+
+### Screenshots and artwork
+
+The app's background texture, `public/images/poster.jpg` (1152x2048 JPEG), exists in the local project copy but is not in this repository - binary files are added by direct upload. Capture list for a future gallery: the prompt screen and a generated app preview, added by direct upload to `docs/screenshots/`.
+
+
 ## Notes
 
 - `package-lock.json` is included — keep it committed so installs stay reproducible.
