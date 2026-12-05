@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import BuildPanel from "./components/BuildPanel";
+import CrossPromoFooter from "./components/CrossPromoFooter";
 import Header from "./components/Header";
 import { Icon, type IconName } from "./components/Icons";
 import Preview from "./components/Preview";
@@ -71,6 +72,8 @@ function Workspace() {
           <Preview />
         </section>
       </div>
+
+      <CrossPromoFooter />
 
       <nav
         aria-label="Primary"
