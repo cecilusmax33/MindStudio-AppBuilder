@@ -4,6 +4,7 @@ import { ACCENTS, SECTION_META, type AccentId, type SectionId } from "../types";
 import { cn } from "../utils/cn";
 import IconButton from "./IconButton";
 import { Icon } from "./Icons";
+import LicenseBar from "./LicenseBar";
 
 const SUGGESTIONS = [
   "Coffee shop with online ordering",
@@ -18,7 +19,7 @@ const FIELD =
   "w-full rounded-xl border border-white/12 bg-white/[0.04] px-3 py-2.5 text-sm text-white outline-none transition duration-200 placeholder:text-white/35 focus:border-[var(--accent)] focus:bg-white/[0.06]";
 
 export default function BuildPanel() {
-  const { active, submitPrompt, updateActive, toggleSection, moveSection } = useApp();
+  const { active, generating, submitPrompt, updateActive, toggleSection, moveSection } = useApp();
   const [draft, setDraft] = useState("");
   const threadRef = useRef<HTMLOListElement>(null);
 
@@ -49,6 +50,8 @@ export default function BuildPanel() {
 
   return (
     <div className="flex flex-col gap-8 p-4 md:p-5">
+      <LicenseBar />
+
       <section aria-labelledby="chat-heading" className="flex flex-col gap-3">
         <div className="flex items-center justify-between">
           <h2 id="chat-heading" className="text-sm font-bold">
@@ -90,11 +93,13 @@ export default function BuildPanel() {
             className="w-full resize-none bg-transparent px-2 py-1.5 text-sm text-white outline-none placeholder:text-white/40"
           />
           <div className="flex items-center justify-between gap-2 pt-1">
-            <span className="text-[11px] text-white/40">Enter to send · Shift+Enter for a new line</span>
+            <span className="text-[11px] text-white/40">
+              {generating ? "Generating with AI…" : "Enter to send · Shift+Enter for a new line"}
+            </span>
             <button
               type="submit"
               aria-label="Send"
-              disabled={!draft.trim()}
+              disabled={!draft.trim() || generating}
               className="grid size-9 place-items-center rounded-xl bg-[var(--accent)] text-black transition duration-200 hover:scale-105 hover:brightness-110 active:scale-95 disabled:pointer-events-none disabled:opacity-40"
             >
               <Icon name="send" size={16} />

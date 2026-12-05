@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="MindStudio AI credit packs — one-time purchase, no subscription, credits never expire." />
+    <title>MindStudio · AI Credit Packs</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; color: #f4f4f5;
+        font-family: Roboto, system-ui, -apple-system, sans-serif;
+        background: #07090c url("/images/poster.jpg") center / cover no-repeat fixed;
+      }
+      .shade { min-height: 100vh; background: linear-gradient(180deg, rgba(7,9,12,.82), rgba(7,9,12,.94)); }
+      main { max-width: 960px; margin: 0 auto; padding: 40px 20px 64px; }
+      a.back { color: rgba(255,255,255,.65); text-decoration: none; font-size: 14px; }
+      a.back:hover { color: #fff; }
+      h1 { font-size: 34px; margin: 18px 0 8px; }
+      .lede { color: rgba(255,255,255,.72); line-height: 1.6; max-width: 640px; }
+      .packs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 28px; }
+      .pack {
+        border: 1px solid rgba(255,255,255,.14); border-radius: 20px; padding: 24px;
+        background: rgba(255,255,255,.045); backdrop-filter: blur(6px);
+      }
+      .pack.best { border-color: #a277ff; }
+      .tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .08em;
+        text-transform: uppercase; color: #a277ff; margin-bottom: 6px; }
+      .pack h2 { margin: 0 0 4px; font-size: 20px; }
+      .price { font-size: 32px; font-weight: 900; margin: 10px 0 2px; }
+      .price span { font-size: 14px; font-weight: 500; color: rgba(255,255,255,.55); }
+      .credits { font-size: 16px; font-weight: 700; }
+      .per { color: rgba(255,255,255,.55); font-size: 13px; margin-top: 2px; }
+      .pack ul { list-style: none; padding: 0; margin: 16px 0 20px; color: rgba(255,255,255,.78);
+        font-size: 14px; line-height: 1.9; }
+      .pack ul li::before { content: "✓ "; color: #a277ff; font-weight: 700; }
+      .buy {
+        display: block; text-align: center; text-decoration: none; font-weight: 700;
+        background: #a277ff; color: #0b0614; border-radius: 12px; padding: 13px 16px;
+      }
+      .buy:hover { filter: brightness(1.1); }
+      .how { margin-top: 36px; color: rgba(255,255,255,.72); line-height: 1.7; font-size: 15px; }
+      .how h3 { color: #fff; }
+    </style>
+  </head>
+  <body>
+    <div class="shade">
+      <main>
+        <a class="back" href="/">← Back to MindStudio</a>
+        <h1>AI Credit Packs</h1>
+        <p class="lede">
+          Browsing, templates, editing, and the free simulated preview are free.
+          Real AI app generation runs on credits — 1 credit = 1 AI generation.
+          Buy once, use them whenever. No subscription, credits never expire.
+        </p>
+
+        <div class="packs">
+          <section class="pack">
+            <h2>Starter</h2>
+            <div class="price">$5 <span>one-time</span></div>
+            <div class="credits">50 credits</div>
+            <div class="per">10.0¢ per AI generation</div>
+            <ul>
+              <li>Works for AI app generation</li>
+              <li>License key delivered on screen after payment</li>
+              <li>Credits never expire</li>
+            </ul>
+            <a class="buy" href="https://buy.stripe.com/14A7sK6bAdhT6vK5Wy1Nu0c">Buy Starter — $5</a>
+          </section>
+
+          <section class="pack best">
+            <span class="tag">Best value</span>
+            <h2>Pro</h2>
+            <div class="price">$15 <span>one-time</span></div>
+            <div class="credits">200 credits</div>
+            <div class="per">7.5¢ per AI generation</div>
+            <ul>
+              <li>Works for AI app generation</li>
+              <li>License key delivered on screen after payment</li>
+              <li>Credits never expire</li>
+            </ul>
+            <a class="buy" href="https://buy.stripe.com/8x2eVc43scdPbQ470C1Nu0d">Buy Pro — $15</a>
+          </section>
+
+          <section class="pack">
+            <h2>Power</h2>
+            <div class="price">$35 <span>one-time</span></div>
+            <div class="credits">600 credits</div>
+            <div class="per">5.8¢ per AI generation</div>
+            <ul>
+              <li>Works for AI app generation</li>
+              <li>License key delivered on screen after payment</li>
+              <li>Credits never expire</li>
+            </ul>
+            <a class="buy" href="https://buy.stripe.com/7sY14mgQe3Hj3jybgS1Nu0e">Buy Power — $35</a>
+          </section>
+        </div>
+
+        <div class="how">
+          <h3>How it works</h3>
+          <ol>
+            <li>Pay once with any major card — no account, no subscription.</li>
+            <li>Your license key appears on the confirmation screen right after payment. Save it somewhere safe — it's how the app knows your balance.</li>
+            <li>Paste the key into the license bar in MindStudio's Build panel. Each AI generation spends 1 credit, and your remaining balance shows right in the app.</li>
+          </ol>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

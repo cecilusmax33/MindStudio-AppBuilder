@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MindStudio · Your License Key</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; color: #f4f4f5;
+        font-family: Roboto, system-ui, -apple-system, sans-serif;
+        background: #07090c url("/images/poster.jpg") center / cover no-repeat fixed;
+      }
+      .shade { min-height: 100vh; background: linear-gradient(180deg, rgba(7,9,12,.82), rgba(7,9,12,.94)); }
+      main { max-width: 640px; margin: 0 auto; padding: 56px 20px; }
+      h1 { font-size: 30px; margin: 0 0 10px; }
+      p { color: rgba(255,255,255,.74); line-height: 1.65; }
+      .keybox {
+        margin: 24px 0; padding: 22px; border-radius: 18px;
+        border: 1px solid rgba(162,119,255,.55); background: rgba(255,255,255,.05);
+        text-align: center;
+      }
+      .key { font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: clamp(17px, 4.5vw, 24px); font-weight: 700; letter-spacing: .04em;
+        word-break: break-all; }
+      .balance { margin-top: 8px; color: rgba(255,255,255,.65); font-size: 14px; }
+      button, a.btn {
+        display: inline-block; border: 0; cursor: pointer; text-decoration: none;
+        font-weight: 700; font-size: 15px; border-radius: 12px; padding: 12px 20px;
+        background: #a277ff; color: #0b0614; margin: 6px 6px 0 0;
+      }
+      a.btn.ghost { background: rgba(255,255,255,.1); color: #fff; }
+      .warn { color: #fbbf24; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <div class="shade">
+      <main>
+        <h1>Payment complete 🎉</h1>
+        <p id="status">Fetching your license key…</p>
+        <div class="keybox" id="keybox" hidden>
+          <div class="key" id="key"></div>
+          <div class="balance" id="balance"></div>
+        </div>
+        <p class="warn" id="warn" hidden>
+          Save this key somewhere safe — it's the only way the app knows your
+          balance, and it can't be recovered if lost.
+        </p>
+        <div>
+          <button id="copy" hidden>Copy key</button>
+          <a class="btn ghost" href="/">Back to MindStudio</a>
+        </div>
+        <p>
+          Paste the key into the license bar in the Build panel, then describe
+          your app — each AI generation spends 1 credit.
+        </p>
+      </main>
+    </div>
+    <script>
+      (function () {
+        var sessionId = new URLSearchParams(location.search).get("session_id");
+        var status = document.getElementById("status");
+        if (!sessionId) {
+          status.textContent = "No checkout session found in this link. If you just paid, check the confirmation link from Stripe.";
+          return;
+        }
+        var attempts = 0;
+        function fetchKey() {
+          attempts++;
+          fetch("/api/credits/key-for-session?session_id=" + encodeURIComponent(sessionId))
+            .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+            .then(function (res) {
+              if (res.ok && res.d.success && res.d.key) {
+                document.getElementById("key").textContent = res.d.key;
+                document.getElementById("balance").textContent =
+                  res.d.balance != null ? res.d.balance + " credits ready" : "";
+                document.getElementById("keybox").hidden = false;
+                document.getElementById("warn").hidden = false;
+                var copy = document.getElementById("copy");
+                copy.hidden = false;
+                copy.onclick = function () {
+                  navigator.clipboard.writeText(res.d.key).then(function () {
+                    copy.textContent = "Copied ✓";
+                  });
+                };
+                status.textContent = "Here's your MindStudio license key:";
+                try { localStorage.setItem("mindstudio-license-key", res.d.key); } catch (e) {}
+              } else if (attempts < 8) {
+                status.textContent = "Payment received — issuing your key…";
+                setTimeout(fetchKey, 2000);
+              } else {
+                status.textContent = "Your key is taking longer than usual to issue. Refresh this page in a minute — your payment is safe.";
+              }
+            })
+            .catch(function () {
+              if (attempts < 8) setTimeout(fetchKey, 2000);
+              else status.textContent = "Couldn't reach the key service. Refresh this page in a minute — your payment is safe.";
+            });
+        }
+        fetchKey();
+      })();
+    </script>
+  </body>
+</html>
