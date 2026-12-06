@@ -19,6 +19,11 @@ const SIBLINGS = [
     tagline: "Free gamified cybersecurity training",
     href: "https://aegis-terminal-pied.vercel.app",
   },
+  {
+    name: "AST Forge",
+    tagline: "AI UI component generator",
+    href: "https://execode-1.vercel.app",
+  },
 ] as const;
 
 export default function CrossPromoFooter() {
