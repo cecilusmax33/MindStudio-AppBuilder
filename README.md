@@ -91,3 +91,13 @@ The app's background texture, `public/images/poster.jpg` (1152x2048 JPEG), exist
 
 - `package-lock.json` is included — keep it committed so installs stay reproducible.
 - The background texture `public/images/poster.jpg` is referenced from `src/index.css`. If it is missing, the workspace simply falls back to its dark background.
+
+## Recent changes
+
+### January 1, 2027 — Vite 7.3.8 and esbuild 0.28.2 (Dependabot PR #1)
+
+- **What changed:** Vite `7.3.2` → `7.3.8` (devDependency) and esbuild `0.27.7` → `0.28.2`. This applies the equivalent of Dependabot PR #1 ("Bump the npm_and_yarn group across 1 directory with 2 updates") directly to `main` instead of merging the PR.
+- **How esbuild was handled:** esbuild is not a direct dependency — it comes in transitively through Vite. The lockfile now resolves esbuild `0.28.2` via a new `overrides` entry in `package.json` (`"esbuild": "0.28.2"`), the same approach used for the transitive sharp pin in ReelMind. Vite 7.3.6+ allows esbuild 0.28, so the override is compatible.
+- **Why:** Security/bugfix update. Vite 7.3.8 fixes virtual-module ID escaping and server path handling (7.3.5–7.3.7); esbuild 0.28.2 fixes tree-shaking of TypeScript import aliases, a CSS minification bug with nested `&`, input-file overwrite protection, top-level-await codegen, and a minification bug with lowered logical assignment operators.
+- **Current status:** `package.json` and `package-lock.json` updated and verified with a clean `npm ci`. Dependabot PR #1 was left open and should auto-close once Dependabot sees the new lockfile.
+- **What's next:** Nothing pending from this patch. The background texture `public/images/poster.jpg` is still local-only (see "Screenshots and artwork" above) and remains a direct-upload item.
